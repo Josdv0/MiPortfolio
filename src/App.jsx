@@ -58,6 +58,19 @@ const projects = [
   },
 ]
 
+const socialLinks = [
+  {
+    label: 'GitHub',
+    url: 'https://github.com/Josdv0',
+    icon: 'GH',
+  },
+  {
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/joseph-vergara-699869347/',
+    icon: 'in',
+  },
+]
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -320,6 +333,21 @@ function App() {
               Estoy abierto a oportunidades de aprendizaje, prácticas y proyectos
               donde pueda aportar, colaborar y seguir creciendo.
             </p>
+            <div className="social-links" aria-label="Perfiles profesionales">
+              {socialLinks.map(({ label, url, icon }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Abrir perfil de ${label}`}
+                >
+                  <span className="social-icon" aria-hidden="true">{icon}</span>
+                  <span>{label}</span>
+                  <small>↗</small>
+                </a>
+              ))}
+            </div>
             <ContactForm />
             <a className="primary-button light-button" href="#inicio">
               Volver al inicio <ArrowIcon />

@@ -36,14 +36,16 @@ const formStyles = `
     width: 100%;
     box-sizing: border-box;
     padding: 12px 14px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(15, 15, 20, 0.55);
     color: #ffffff;
     font-family: inherit;
     font-size: 0.95rem;
     line-height: 1.4;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.45s cubic-bezier(.16, 1, .3, 1),
+      background-color 0.45s cubic-bezier(.16, 1, .3, 1),
+      box-shadow 0.45s cubic-bezier(.16, 1, .3, 1);
   }
   .cf-input::placeholder,
   .cf-textarea::placeholder {
@@ -67,7 +69,7 @@ const formStyles = `
     gap: 8px;
     width: 100%;
     padding: 13px 20px;
-    border-radius: 10px;
+    border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: #111116;
     color: #ffffff;
@@ -75,11 +77,14 @@ const formStyles = `
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.2s ease;
+    transition: transform 0.45s cubic-bezier(.16, 1, .3, 1),
+      background-color 0.45s cubic-bezier(.16, 1, .3, 1),
+      box-shadow 0.45s cubic-bezier(.16, 1, .3, 1);
   }
   .cf-submit:hover:not(:disabled) {
     background: #1d1d26;
-    transform: translateY(-1px);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
   }
   .cf-submit:disabled {
     opacity: 0.65;
@@ -91,7 +96,7 @@ const formStyles = `
     flex-shrink: 0;
   }
   .cf-spin {
-    animation: cf-rotate 1s linear infinite;
+    animation: cf-rotate 1.25s linear infinite;
   }
   @keyframes cf-rotate {
     to { transform: rotate(360deg); }
@@ -101,7 +106,7 @@ const formStyles = `
     align-items: center;
     gap: 8px;
     padding: 11px 14px;
-    border-radius: 10px;
+    border-radius: 16px;
     font-size: 0.88rem;
   }
   .cf-alert--success {
